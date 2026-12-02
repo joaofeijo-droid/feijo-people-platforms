@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Calendar, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
+import { CareerPipeline } from "@/components/portfolio/CareerPipeline";
+import { ArrowUpRight, Calendar, Download, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import photo from "@/assets/joao-feijo.jpg.asset.json";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { certifications, contact, education, method, platforms, services, timeline, waLink, type Platform } from "@/components/portfolio/data";
@@ -20,19 +21,18 @@ export const Route = createFileRoute("/")({
 });
 
 const nav = [
-  ["01", "Sobre", "#sobre"],
-  ["02", "Plataformas", "#plataformas"],
-  ["03", "Método", "#metodo"],
-  ["04", "Trajetória", "#trajetoria"],
-  ["05", "Estúdio", "#estudio"],
-  ["06", "Contato", "#contato"],
+  ["Sobre", "#sobre"],
+  ["Plataformas", "#plataformas"],
+  ["Método", "#metodo"],
+  ["Trajetória", "#trajetoria"],
+  ["Estúdio", "#estudio"],
+  ["Contato", "#contato"],
 ] as const;
 
-function SectionHead({ n, kicker, title }: { n: string; kicker: string; title: string }) {
+function SectionHead({ title }: { n?: string; kicker?: string; title: string }) {
   return (
-    <div className="mb-12 grid gap-4 border-t border-border pt-6 md:grid-cols-[160px_1fr]">
-      <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground"><span className="text-primary">{n}</span> — {kicker}</p>
-      <h2 className="max-w-3xl font-serif text-4xl leading-[1.05] md:text-6xl">{title}</h2>
+    <div className="mb-12 border-t-2 border-foreground pt-6">
+      <h2 className="max-w-3xl font-serif text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">{title}</h2>
     </div>
   );
 }
@@ -44,8 +44,8 @@ function Index() {
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-5">
           <a href="#topo" className="font-mono text-sm tracking-tight">joão<span className="text-primary">.</span>feijó</a>
           <nav className="hidden gap-6 md:flex">
-            {nav.map(([n, l, h]) => (
-              <a key={h} href={h} className="text-sm text-muted-foreground transition-colors hover:text-foreground"><span className="mr-1 font-mono text-[10px] text-primary">{n}</span>{l}</a>
+            {nav.map(([l, h]) => (
+              <a key={h} href={h} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{l}</a>
             ))}
           </nav>
           <a href="#contato" className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">Vamos conversar</a>
@@ -55,17 +55,17 @@ function Index() {
       <main id="topo">
         {/* Hero */}
         <section className="relative">
-          <div className="grid-lines pointer-events-none absolute inset-0" />
-          <div className="pointer-events-none absolute inset-0" style={{ background: "var(--glow)" }} />
-          <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-24 pt-20 md:grid-cols-[1.4fr_1fr] md:pt-28">
+          
+          
+          <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-24 pt-20 md:grid-cols-[1fr_1.1fr] md:pt-28">
             <div className="animate-rise">
               <div className="flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs text-primary"><Sparkles className="size-3.5" /> Top 10% global Lovable</span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"><MapPin className="size-3.5" /> Porto Alegre — RS</span>
               </div>
-              <h1 className="mt-8 font-serif text-6xl leading-[0.95] tracking-tight md:text-8xl">
+              <h1 className="mt-8 font-serif text-6xl font-extrabold leading-[0.92] tracking-tighter md:text-8xl">
                 João Feijó<span className="text-primary">.</span><br />
-                <em className="text-muted-foreground">Product Builder</em> & Fundador de Estúdio.
+                Product Builder e fundador de estúdio.
               </h1>
               <p className="mt-8 max-w-xl text-lg text-muted-foreground">
                 Construo plataformas e automações com IA a partir de quem entende a operação por dentro: anos de RH, processos e governança transformados em software que as equipes realmente usam.
@@ -73,18 +73,10 @@ function Index() {
               <div className="mt-10 flex flex-wrap gap-3">
                 <a href="#plataformas" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-transform hover:-translate-y-0.5">Ver plataformas <ArrowUpRight className="size-4" /></a>
                 <a href={waLink("Olá João, quero agendar uma conversa sobre um projeto.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 transition-colors hover:border-primary/50"><Calendar className="size-4" /> Agendar reunião</a>
+                <button type="button" onClick={() => window.print()} className="no-print inline-flex items-center gap-2 rounded-full px-4 py-3 text-muted-foreground hover:text-foreground"><Download className="size-4" /> Baixar currículo (PDF)</button>
               </div>
             </div>
-            <div className="animate-rise relative [animation-delay:150ms]">
-              <div className="bento-card overflow-hidden p-3">
-                <img src={photo.url} alt="João Feijó" width={600} height={600} fetchPriority="high" className="aspect-square w-full rounded-xl object-cover" />
-                <div className="grid grid-cols-3 gap-3 p-3 pt-5 font-mono">
-                  {[["+200", "processos R&S"], ["4", "plataformas"], ["10+", "anos de operação"]].map(([v, l]) => (
-                    <div key={l}><p className="text-2xl text-foreground">{v}</p><p className="text-[11px] uppercase tracking-wider text-muted-foreground">{l}</p></div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <CareerPipeline photo={photo.url} />
           </div>
         </section>
 
@@ -123,10 +115,10 @@ function Index() {
             <ol className="grid gap-4 md:grid-cols-4">
               {method.map((m) => (
                 <li key={m.n} className="bento-card flex flex-col p-6">
-                  <span className="font-mono text-5xl text-primary/80">{m.n}</span>
+                  <span className="font-serif text-5xl font-extrabold text-primary">{m.n}</span>
                   <h3 className="mt-6 text-lg font-semibold">{m.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{m.text}</p>
-                  <p className="mt-6 border-t border-border pt-4 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Entrega → <span className="text-foreground">{m.out}</span></p>
+                  <p className="mt-6 border-t border-border pt-4 text-xs font-semibold text-muted-foreground">Entrega: <span className="text-foreground">{m.out}</span></p>
                 </li>
               ))}
             </ol>
@@ -149,11 +141,11 @@ function Index() {
               </ol>
               <div className="space-y-4">
                 <div className="bento-card p-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Formação</p>
+                  <p className="text-sm font-semibold text-muted-foreground">Formação</p>
                   <ul className="mt-4 space-y-4">{education.map((e) => <li key={e.title}><p className="font-medium">{e.title}</p><p className="text-sm text-muted-foreground">{e.org}</p></li>)}</ul>
                 </div>
                 <div className="bento-card p-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Certificações</p>
+                  <p className="text-sm font-semibold text-muted-foreground">Certificações</p>
                   <div className="mt-4 flex flex-wrap gap-2">{certifications.map((c) => <span key={c} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{c}</span>)}</div>
                 </div>
                 <div className="bento-card border-primary/30 p-6">
@@ -171,7 +163,7 @@ function Index() {
             <div className="grid gap-4 md:grid-cols-4">
               <div className="bento-card flex flex-col justify-between p-8 md:col-span-2 md:row-span-2">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-widest text-primary">Estúdio · nome provisório</p>
+                  <p className="text-sm font-semibold text-primary">Estúdio · nome provisório</p>
                   <p className="mt-6 font-serif text-4xl leading-tight">Do processo manual à plataforma em produção, com quem já esteve do outro lado da mesa.</p>
                 </div>
                 <a href="#contato" className="mt-10 inline-flex items-center gap-2 self-start rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground">Iniciar um projeto <ArrowUpRight className="size-4" /></a>
@@ -242,12 +234,12 @@ function PlatformCard({ p }: { p: Platform }) {
         ))}
       </div>
       <div className="mt-5 grid flex-1 content-start gap-5 text-sm">
-        <div><p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Problema</p><p className="mt-1">{p.problem}</p></div>
+        <div><p className="text-xs font-semibold text-muted-foreground">Problema</p><p className="mt-1">{p.problem}</p></div>
         {open && (
           <>
-            <div><p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Solução</p><p className="mt-1">{p.solution}</p></div>
-            <div><p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Impacto</p>
-              <ul className="mt-1 space-y-1">{p.impact.map((i) => <li key={i} className="flex gap-2"><span className="text-primary">→</span>{i}</li>)}</ul>
+            <div><p className="text-xs font-semibold text-muted-foreground">Solução</p><p className="mt-1">{p.solution}</p></div>
+            <div><p className="text-xs font-semibold text-muted-foreground">Impacto</p>
+              <ul className="mt-1 space-y-1">{p.impact.map((i) => <li key={i} className="flex gap-2"><span className="text-primary">+</span>{i}</li>)}</ul>
             </div>
           </>
         )}
