@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { PlatformShowcase } from "@/components/portfolio/PlatformShowcase";
 import { CareerPipeline } from "@/components/portfolio/CareerPipeline";
 import { ArrowUpRight, Calendar, Download, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import photo from "@/assets/joao-feijo.jpg.asset.json";
 import { ContactForm } from "@/components/portfolio/ContactForm";
-import { certifications, contact, education, method, platforms, services, timeline, waLink, type Platform } from "@/components/portfolio/data";
+import { certifications, contact, education, method, services, timeline, waLink } from "@/components/portfolio/data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -60,27 +60,28 @@ function Index() {
           <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-24 pt-20 md:grid-cols-[1fr_1.1fr] md:pt-28">
             <div className="animate-rise">
               <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs text-primary"><Sparkles className="size-3.5" /> Top 10% global Lovable</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"><MapPin className="size-3.5" /> Porto Alegre — RS</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs text-white"><Sparkles className="size-3.5" /> Top 10% global Lovable</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1 text-xs text-white/80"><MapPin className="size-3.5" /> Porto Alegre — RS</span>
               </div>
               <h1 className="mt-8 font-serif text-6xl font-extrabold leading-[0.92] tracking-tighter md:text-8xl">
-                João Feijó<span className="text-primary">.</span><br />
+                João Feijó<span className="text-[var(--signal)]">.</span><br />
                 Product Builder e fundador de estúdio.
               </h1>
-              <p className="mt-8 max-w-xl text-lg text-muted-foreground">
+              <p className="mt-8 max-w-xl text-lg text-white/85">
                 Construo plataformas e automações com IA a partir de quem entende a operação por dentro: anos de RH, processos e governança transformados em software que as equipes realmente usam.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <a href="#plataformas" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-transform hover:-translate-y-0.5">Ver plataformas <ArrowUpRight className="size-4" /></a>
-                <a href={waLink("Olá João, quero agendar uma conversa sobre um projeto.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 transition-colors hover:border-primary/50"><Calendar className="size-4" /> Agendar reunião</a>
-                <button type="button" onClick={() => window.print()} className="no-print inline-flex items-center gap-2 rounded-full px-4 py-3 text-muted-foreground hover:text-foreground"><Download className="size-4" /> Baixar currículo (PDF)</button>
+                <a href="#plataformas" className="inline-flex items-center gap-2 rounded-full bg-[var(--signal)] px-6 py-3 font-semibold text-black transition-transform hover:-translate-y-0.5">Ver plataformas <ArrowUpRight className="size-4" /></a>
+                <a href={waLink("Olá João, quero agendar uma conversa sobre um projeto.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 transition-colors hover:bg-white/10"><Calendar className="size-4" /> Agendar reunião</a>
+                <button type="button" onClick={() => window.print()} className="no-print inline-flex items-center gap-2 rounded-full px-4 py-3 text-white/80 hover:text-white"><Download className="size-4" /> Baixar currículo (PDF)</button>
               </div>
             </div>
             <CareerPipeline photo={photo.url} />
           </div>
         </section>
+        <div className="overflow-hidden bg-[var(--signal)] py-3 text-black" aria-hidden><div className="animate-marquee flex w-max gap-10 whitespace-nowrap font-serif text-2xl font-extrabold">{[0, 1].map((k) => <div key={k} className="flex gap-10">{["Recrutamento", "ATS com IA", "SLA", "Dashboards", "Governança", "Automação", "People Analytics", "Permissões"].map((w) => <span key={w}>{w}</span>)}</div>)}</div></div>
 
-        <div className="mx-auto max-w-7xl space-y-32 px-5 pb-32">
+        <div className="mx-auto max-w-7xl space-y-32 pt-24 px-5 pb-32">
           {/* 01 */}
           <section id="sobre" className="scroll-mt-20">
             <SectionHead n="01" kicker="Sobre mim & visão híbrida" title="Pessoas, processos e código no mesmo raciocínio." />
@@ -103,10 +104,8 @@ function Index() {
 
           {/* 02 */}
           <section id="plataformas" className="scroll-mt-20">
-            <SectionHead n="02" kicker="Plataformas & sistemas em produção" title="Quatro organizações, quatro problemas reais resolvidos." />
-            <div className="grid gap-4 md:grid-cols-6">
-              {platforms.map((p) => <PlatformCard key={p.id} p={p} />)}
-            </div>
+            <SectionHead n="02" kicker="Plataformas & sistemas em produção" title="Quatro sistemas em produção. Veja cada um funcionando." />
+            <PlatformShowcase />
           </section>
 
           {/* 03 */}
@@ -146,7 +145,7 @@ function Index() {
                 </div>
                 <div className="bento-card p-6">
                   <p className="text-sm font-semibold text-muted-foreground">Certificações</p>
-                  <div className="mt-4 flex flex-wrap gap-2">{certifications.map((c) => <span key={c} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">{c}</span>)}</div>
+                  <div className="mt-4 flex flex-wrap gap-2">{certifications.map((c) => <span key={c} className="rounded-full border border-white/30 px-3 py-1 text-xs text-white/80">{c}</span>)}</div>
                 </div>
                 <div className="bento-card border-primary/30 p-6">
                   <Sparkles className="size-5 text-primary" />
@@ -209,45 +208,5 @@ function Index() {
         </div>
       </footer>
     </div>
-  );
-}
-
-function PlatformCard({ p }: { p: Platform }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <article className={`bento-card flex flex-col p-6 md:p-8 ${p.span}`}>
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <p className="font-mono text-xs text-primary">{p.index} · {p.client}</p>
-          <h3 className="mt-2 text-2xl font-semibold md:text-3xl">{p.name}</h3>
-          <p className="mt-2 text-muted-foreground">{p.tagline}</p>
-        </div>
-        {p.url ? (
-          <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Abrir ${p.name}`} className="shrink-0 rounded-full border border-border p-2 transition-colors hover:border-primary hover:text-primary"><ArrowUpRight className="size-4" /></a>
-        ) : (
-          <span className="shrink-0 rounded-full border border-border px-3 py-1 font-mono text-[10px] uppercase text-muted-foreground">Uso interno</span>
-        )}
-      </div>
-      <div className="mt-6 flex flex-wrap gap-6 border-y border-border py-5">
-        {p.metrics.map((m) => (
-          <div key={m.label}><p className="font-mono text-3xl">{m.value}</p><p className="text-xs text-muted-foreground">{m.label}</p></div>
-        ))}
-      </div>
-      <div className="mt-5 grid flex-1 content-start gap-5 text-sm">
-        <div><p className="text-xs font-semibold text-muted-foreground">Problema</p><p className="mt-1">{p.problem}</p></div>
-        {open && (
-          <>
-            <div><p className="text-xs font-semibold text-muted-foreground">Solução</p><p className="mt-1">{p.solution}</p></div>
-            <div><p className="text-xs font-semibold text-muted-foreground">Impacto</p>
-              <ul className="mt-1 space-y-1">{p.impact.map((i) => <li key={i} className="flex gap-2"><span className="text-primary">+</span>{i}</li>)}</ul>
-            </div>
-          </>
-        )}
-      </div>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">{p.stack.map((s) => <span key={s} className="rounded-md bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground">{s}</span>)}</div>
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="text-sm text-primary hover:underline">{open ? "Menos detalhes" : "Solução & impacto"}</button>
-      </div>
-    </article>
   );
 }
