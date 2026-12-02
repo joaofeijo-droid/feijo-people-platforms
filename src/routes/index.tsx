@@ -20,10 +20,17 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function SectionHead({ title }: { n?: string; kicker?: string; title: string }) {
+function SectionHead({ n, kicker, title }: { n?: string; kicker?: string; title: string }) {
   return (
-    <div className="mb-12 border-t-2 border-foreground pt-6">
-      <h2 className="max-w-3xl font-serif text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">{title}</h2>
+    <div className="mb-10 grid gap-5 border-t border-foreground pt-5 sm:grid-cols-[5rem_1fr] sm:gap-8 md:mb-14 md:pt-6">
+      <div className="flex items-start gap-3 sm:flex-col sm:gap-2">
+        <span className="font-mono text-xs tracking-[.18em] text-primary-soft">{n ?? "—"}</span>
+        <span className="h-px w-8 bg-primary sm:w-10" />
+      </div>
+      <div>
+        {kicker && <p className="mb-4 font-mono text-[10px] font-medium uppercase tracking-[.2em] text-primary-soft">{kicker}</p>}
+        <h2 className="max-w-4xl font-serif text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">{title}</h2>
+      </div>
     </div>
   );
 }
