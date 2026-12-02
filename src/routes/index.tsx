@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PlatformShowcase } from "@/components/portfolio/PlatformShowcase";
-import { CareerPipeline } from "@/components/portfolio/CareerPipeline";
-import { ArrowUpRight, Calendar, Download, Linkedin, Mail, MapPin, MessageCircle, Sparkles } from "lucide-react";
-import photo from "@/assets/joao-feijo.jpg.asset.json";
+import { Hero } from "@/components/feijo/Hero";
+import { SiteHeader } from "@/components/feijo/SiteHeader";
+import { ArrowUpRight, Calendar, Linkedin, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { certifications, contact, education, method, services, timeline, waLink } from "@/components/portfolio/data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "João Feijó — Product Builder & Fundador de Estúdio" },
+      { title: "FEIJÓ® — João Feijó · RH, Produto & Tecnologia" },
       { name: "description", content: "RH, processos e governança unidos à construção de plataformas sob medida com IA. Porto Alegre, RS." },
-      { property: "og:title", content: "João Feijó — Product Builder & Fundador de Estúdio" },
+      { property: "og:title", content: "FEIJÓ® — João Feijó · RH, Produto & Tecnologia" },
       { property: "og:description", content: "Plataformas internas, automações com IA e visão de negócio de quem viveu a operação." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -19,15 +19,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const nav = [
-  ["Sobre", "#sobre"],
-  ["Plataformas", "#plataformas"],
-  ["Método", "#metodo"],
-  ["Trajetória", "#trajetoria"],
-  ["Estúdio", "#estudio"],
-  ["Contato", "#contato"],
-] as const;
 
 function SectionHead({ title }: { n?: string; kicker?: string; title: string }) {
   return (
@@ -40,46 +31,12 @@ function SectionHead({ title }: { n?: string; kicker?: string; title: string }) 
 function Index() {
   return (
     <div className="relative overflow-x-clip">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-5">
-          <a href="#topo" className="font-mono text-sm tracking-tight">joão<span className="text-primary">.</span>feijó</a>
-          <nav className="hidden gap-6 md:flex">
-            {nav.map(([l, h]) => (
-              <a key={h} href={h} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{l}</a>
-            ))}
-          </nav>
-          <a href="#contato" className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">Vamos conversar</a>
-        </div>
-      </header>
+      <a href="#topo" className="skip-link">Pular para o conteúdo</a>
+      <SiteHeader />
 
       <main id="topo">
-        {/* Hero */}
-        <section className="relative">
-          
-          
-          <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-24 pt-20 md:grid-cols-[1fr_1.1fr] md:pt-28">
-            <div className="animate-rise">
-              <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs text-white"><Sparkles className="size-3.5" /> Top 10% global Lovable</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1 text-xs text-white/80"><MapPin className="size-3.5" /> Porto Alegre — RS</span>
-              </div>
-              <h1 className="mt-8 font-serif text-6xl font-extrabold leading-[0.92] tracking-tighter md:text-8xl">
-                João Feijó<span className="text-[var(--signal)]">.</span><br />
-                Product Builder e fundador de estúdio.
-              </h1>
-              <p className="mt-8 max-w-xl text-lg text-white/85">
-                Construo plataformas e automações com IA a partir de quem entende a operação por dentro: anos de RH, processos e governança transformados em software que as equipes realmente usam.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a href="#plataformas" className="inline-flex items-center gap-2 rounded-full bg-[var(--signal)] px-6 py-3 font-semibold text-black transition-transform hover:-translate-y-0.5">Ver plataformas <ArrowUpRight className="size-4" /></a>
-                <a href={waLink("Olá João, quero agendar uma conversa sobre um projeto.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 transition-colors hover:bg-white/10"><Calendar className="size-4" /> Agendar reunião</a>
-                <button type="button" onClick={() => window.print()} className="no-print inline-flex items-center gap-2 rounded-full px-4 py-3 text-white/80 hover:text-white"><Download className="size-4" /> Baixar currículo (PDF)</button>
-              </div>
-            </div>
-            <CareerPipeline photo={photo.url} />
-          </div>
-        </section>
-        <div className="overflow-hidden bg-[var(--signal)] py-3 text-black" aria-hidden><div className="animate-marquee flex w-max gap-10 whitespace-nowrap font-serif text-2xl font-extrabold">{[0, 1].map((k) => <div key={k} className="flex gap-10">{["Recrutamento", "ATS com IA", "SLA", "Dashboards", "Governança", "Automação", "People Analytics", "Permissões"].map((w) => <span key={w}>{w}</span>)}</div>)}</div></div>
+        <Hero />
+        <div className="overflow-hidden bg-primary py-3 text-white" aria-hidden><div className="animate-marquee flex w-max gap-10 whitespace-nowrap font-serif text-2xl font-extrabold">{[0, 1].map((k) => <div key={k} className="flex gap-10">{["Recrutamento", "ATS com IA", "SLA", "Dashboards", "Governança", "Automação", "People Analytics", "Permissões"].map((w) => <span key={w}>{w}</span>)}</div>)}</div></div>
 
         <div className="mx-auto max-w-7xl space-y-32 pt-24 px-5 pb-32">
           {/* 01 */}

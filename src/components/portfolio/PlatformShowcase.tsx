@@ -110,7 +110,7 @@ export function PlatformShowcase() {
   const p = platforms[i] ?? platforms[0]!;
   const Demo = demos[p.id] ?? Kanban;
   return (
-    <div className="rounded-2xl bg-foreground p-4 text-background md:p-8">
+    <div className="rounded-2xl border border-border bg-surface p-4 text-foreground md:p-8">
       <div role="tablist" className="flex flex-wrap gap-2">
         {platforms.map((x, n) => (
           <button key={x.id} role="tab" aria-selected={n === i} onClick={() => setI(n)} className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${n === i ? "bg-[var(--signal)] text-black" : "bg-white/10 text-white/80 hover:bg-white/20"}`}>{x.name}</button>

@@ -157,3 +157,33 @@ export const services = [
   { title: "Automações com IA", text: "Triagem, resumos, classificação e fluxos que tiram o trabalho repetitivo das pessoas." },
   { title: "Dashboards & KPIs", text: "Indicadores de produtividade, SLA e performance conectados à operação real." },
 ];
+
+/* ───────── FEIJÓ® · marca, navegação e Hero ───────── */
+
+export const brand = {
+  name: "FEIJÓ",
+  mark: "®",
+  edition: "PORTFÓLIO 2026",
+  place: "Porto Alegre, RS",
+  // Coordenadas de Porto Alegre (cidade já informada no portfólio).
+  coords: "30.03°S  51.22°O",
+};
+
+export const siteNav = [
+  { label: "Projetos", id: "plataformas" },
+  { label: "Trajetória", id: "trajetoria" },
+  { label: "Sobre", id: "sobre" },
+  { label: "Contato", id: "contato" },
+] as const;
+
+export const hero = {
+  identity: "JOÃO FEIJÓ — RH, PRODUTO & TECNOLOGIA",
+  lines: ["PESSOAS.", "TECNOLOGIA."],
+  accent: ["PRODUTOS", "DIGITAIS."],
+  description:
+    "Transformo operações complexas em experiências digitais, plataformas e soluções inteligentes.",
+  primary: { label: "EXPLORAR PROJETOS", id: "plataformas" },
+  secondary: { label: "VER CURRÍCULO" },
+  // "+200" consta em timeline/platforms; "04" é platforms.length (derivado no Hero).
+  indicators: { selections: "200+", selectionsLabel: "processos seletivos conduzidos", platformsLabel: "plataformas desenvolvidas" },
+};

@@ -30,8 +30,15 @@
  */
 
 @theme inline {
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* "serif" é o nome que o código existente usa para títulos: agora aponta para Space Grotesk. */
+  --font-serif: var(--font-display);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-primary-soft: var(--primary-soft);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -75,41 +82,54 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * FEIJÓ® · tokens globais.
+ * Brief: primary #245BFF · background #080B14 · surface #101827 · text #F4F6FA · muted #A6B2C8 · border #26334D
+ * Os nomes shadcn (--primary, --background, --card...) apontam para estes valores, então
+ * todo o código existente herda a identidade sem reescrita.
+ * Cores em hex por exigência da brief (Tailwind v4 aceita qualquer formato).
+ */
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.972 0.006 235);
-  --foreground: oklch(0.2 0.045 255);
-  --card: oklch(0.995 0.002 235);
-  --card-foreground: oklch(0.2 0.045 255);
-  --popover: oklch(0.995 0.002 235);
-  --popover-foreground: oklch(0.2 0.045 255);
-  --primary: oklch(0.5 0.2 258);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.94 0.01 240);
-  --secondary-foreground: oklch(0.2 0.045 255);
-  --muted: oklch(0.94 0.01 240);
-  --muted-foreground: oklch(0.46 0.03 255);
-  --accent: oklch(0.92 0.02 240);
-  --accent-foreground: oklch(0.2 0.045 255);
-  --destructive: oklch(0.65 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.2 0.045 255 / 13%);
-  --input: oklch(0.2 0.045 255 / 18%);
-  --ring: oklch(0.5 0.2 258 / 55%);
-  --chart-1: oklch(0.86 0.17 135);
-  --chart-2: oklch(0.72 0.12 230);
-  --chart-3: oklch(0.78 0.14 70);
-  --chart-4: oklch(0.7 0.15 300);
-  --chart-5: oklch(0.7 0.16 25);
-  --sidebar: oklch(0.18 0.007 260);
-  --sidebar-foreground: oklch(0.96 0.005 260);
-  --sidebar-primary: oklch(0.86 0.17 135);
-  --sidebar-primary-foreground: oklch(0.17 0.02 140);
-  --sidebar-accent: oklch(0.24 0.01 260);
-  --sidebar-accent-foreground: oklch(0.96 0.005 260);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.86 0.17 135 / 60%);
-  --signal: oklch(0.78 0.16 70);
+  --radius: 0rem; /* bordas retas */
+
+  --primary: #245bff;
+  --primary-soft: #8fabff; /* cobalto claro: só para texto pequeno (o #245BFF puro tem 3.8:1 sobre o fundo) */
+  --background: #080b14;
+  --surface: #101827;
+  --text: #f4f6fa;
+  --muted-text: #a6b2c8;
+  --border: #26334d;
+
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface);
+  --muted-foreground: var(--muted-text);
+  --accent: #162238;
+  --accent-foreground: var(--text);
+  --destructive: #ff6b5e;
+  --destructive-foreground: #080b14;
+  --input: var(--border);
+  --ring: #8fabff;
+  --chart-1: #245bff;
+  --chart-2: #8fabff;
+  --chart-3: #a6b2c8;
+  --chart-4: #5b7bd6;
+  --chart-5: #ff6b5e;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #162238;
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --signal: var(--primary-soft);
 }
 
 @layer base {
@@ -117,7 +137,7 @@
     border-color: var(--color-border);
   }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -135,7 +155,105 @@
 @utility stage-line { background: linear-gradient(90deg, var(--primary) var(--p,0%), var(--border) var(--p,0%)); height: 2px; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ───────── Foco, acessibilidade ───────── */
+:focus-visible { outline: 2px solid var(--primary-soft); outline-offset: 3px; }
+.skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 100; padding: .75rem 1rem; background: var(--text); color: var(--background); font: 600 .875rem var(--font-display); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+/* ───────── FEIJÓ® · primitivos reutilizáveis ───────── */
+
+/* Botão: preenchimento sobe do rodapé no hover; sem ícone, sem raio. */
+.fx-btn {
+  --fx-fill: var(--text); --fx-hover: var(--background);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.25rem; padding: 0 1.75rem;
+  border: 1px solid var(--primary);
+  font: 600 .8125rem/1 var(--font-display); letter-spacing: .09em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: color 180ms var(--ease-out-strong), border-color 180ms var(--ease-out-strong), transform 140ms var(--ease-out-strong);
+}
+.fx-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--fx-fill); transform: translateY(101%);
+  transition: transform 240ms var(--ease-out-strong);
+}
+.fx-btn:active { transform: scale(.97); }
+.fx-btn--solid { background: var(--primary); color: #fff; }
+.fx-btn--ghost { --fx-fill: var(--primary); --fx-hover: #fff; border-color: var(--border); color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .fx-btn:hover::before { transform: none; }
+  .fx-btn:hover { color: var(--fx-hover); }
+  .fx-btn--ghost:hover { border-color: var(--primary); }
+}
+
+/* Link de navegação: sublinhado nasce da esquerda; permanece no item ativo. */
+.fx-link { position: relative; padding-block: .5rem; color: var(--muted-text); transition: color 160ms var(--ease-out-strong); }
+.fx-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: .15rem; height: 1px; background: var(--primary-soft); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out-strong); }
+.fx-link[aria-current="true"] { color: var(--text); }
+.fx-link[aria-current="true"]::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .fx-link:hover { color: var(--text); }
+  .fx-link:hover::after { transform: scaleX(1); }
+}
+
+/* ───────── Hero ───────── */
+
+/* Grid editorial: 12 colunas finas, só como referência técnica. */
+.hero-grid {
+  background-image: linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: calc((100% - 2px) / 12) 100%;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+/* Título: o tamanho nasce da LARGURA da linha mais longa, medida com a fonte real:
+   "TECNOLOGIA." = 5.4em (layout em 4 linhas, < lg) e "PRODUTOS DIGITAIS." = 8.1em (3 linhas, ≥ lg).
+   Em desktop também é limitado pela ALTURA, para a dobra nunca estourar. */
+.hero-title {
+  --fs: calc((100vw - 3rem) / 5.8);
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: min(var(--fs), 15rem); line-height: .86; letter-spacing: -.055em;
+  font-kerning: normal;
+}
+@media (min-width: 768px) { .hero-title { --fs: calc((100vw - 3rem) / 7); } }
+@media (min-width: 1024px) {
+  .hero-title {
+    --fs: calc((100vw - 5rem) / 8.6);
+    font-size: min(var(--fs), calc((100svh - 24rem) / 2.7), 15rem);
+  }
+}
+.hero-line { display: block; overflow-x: visible; overflow-y: clip; padding-block: .035em; margin-block: -.035em; }
+.hero-line-in { display: block; animation: line-up 820ms var(--ease-out-strong) backwards; animation-delay: var(--d, 0ms); }
+.hero-line-par { display: block; will-change: transform; transform: translate3d(calc(var(--p, 0) * var(--k, 0) * 4vw), 0, 0); }
+.hero-br { display: block; }
+@media (min-width: 1024px) { .hero-br { display: inline; } .hero-br + .hero-br::before { content: " "; } }
+
+@keyframes line-up { from { transform: translateY(104%); } }
+@keyframes h-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes h-fade { from { opacity: 0; } }
+@keyframes h-stage { from { opacity: 0; transform: scale(.965); } }
+.h-in { animation: h-in 640ms var(--ease-out-strong) backwards; animation-delay: var(--d, 0ms); }
+.h-stage { animation: h-stage 1200ms var(--ease-out-strong) backwards; animation-delay: var(--d, 0ms); }
+.h-parallax { transform: translate3d(0, calc(var(--p, 0) * -9vh), 0); will-change: transform; }
+
+/* Menu mobile (Radix Dialog): abre com máscara, fecha mais rápido que abre. */
+@keyframes menu-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes menu-close { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
+.menu-sheet[data-state="open"] { animation: menu-open 380ms var(--ease-in-out-strong); }
+.menu-sheet[data-state="closed"] { animation: menu-close 220ms var(--ease-out-strong) forwards; }
+
+/* Movimento reduzido: sem deslocamento nem parallax, mas mantém fades curtos que ajudam a leitura. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-rise { animation: none !important; }
+  .hero-line-in { animation: h-fade 300ms ease backwards; animation-delay: var(--d, 0ms); }
+  .h-in, .h-stage { animation: h-fade 300ms ease backwards; animation-delay: var(--d, 0ms); }
+  .hero-line-par, .h-parallax { transform: none !important; }
+  .menu-sheet[data-state="open"] { animation: h-fade 200ms ease; }
+  .menu-sheet[data-state="closed"] { animation: none; }
+  .fx-btn::before { transition: none; }
+}
 
 @media print {
   header, .no-print, footer, #contato, #estudio, #metodo { display: none !important; }
