@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 const stages = [
   { id: "operacao", label: "Operação", years: "2016–2022", title: "Atendimento, finanças e administração", text: "Accor, Gera Sul, setor público e Banrisul. Aprendi como a operação realmente funciona, e onde ela trava.", proof: "80% de sucesso em negociações de pagamento" },
@@ -9,7 +9,7 @@ const stages = [
 
 export function CareerPipeline({ photo }: { photo: string }) {
   const [i, setI] = useState(stages.length - 1);
-  const s = stages[i];
+  const s = stages[i] ?? stages[stages.length - 1]!;
   return (
     <div className="bento-card p-5 md:p-7" aria-label="Minha trajetória como um pipeline">
       <div className="flex items-center gap-4">
@@ -19,7 +19,7 @@ export function CareerPipeline({ photo }: { photo: string }) {
           <p className="text-sm text-muted-foreground">Candidato na etapa <strong className="text-foreground">{s.label}</strong></p>
         </div>
       </div>
-      <div className="stage-line mt-6" style={{ ["--p" as string]: `${(i / (stages.length - 1)) * 100}%` }} />
+      <div className="stage-line mt-6" style={{ "--p": `${(i / (stages.length - 1)) * 100}%` } as CSSProperties} />
       <div role="tablist" className="mt-3 grid grid-cols-4 gap-2">
         {stages.map((st, n) => (
           <button key={st.id} role="tab" aria-selected={n === i} onClick={() => setI(n)}
