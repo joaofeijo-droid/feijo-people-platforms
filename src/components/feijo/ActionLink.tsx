@@ -1,35 +1,29 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "solid" | "ghost";
-const base = (v: Variant, className?: string) =>
-  cn("fx-btn", v === "solid" ? "fx-btn--solid" : "fx-btn--ghost", className);
+const variants = {
+  lime: "bg-lime text-ink hover:bg-white",
+  cobalt: "bg-primary text-white hover:bg-ink",
+  ink: "bg-ink text-white hover:bg-primary",
+  outline: "border-2 border-current hover:bg-white hover:text-ink hover:border-white",
+};
 
-/** Botão de ação do design system FEIJÓ®: renderiza <a> quando recebe href, senão <button>. */
-export function ActionLink(
-  props: { variant?: Variant; children: ReactNode } & (
-    | ({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>)
-    | ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>)
-  ),
-) {
-  const { variant = "solid", className, children, ...rest } = props;
-  if ("href" in rest && rest.href !== undefined) {
-    return (
-      <a
-        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
-        className={base(variant, className)}
-      >
-        {children}
-      </a>
-    );
-  }
+/** Link de ação. Links http abrem em nova aba. */
+export function ActionLink({
+  variant = "cobalt",
+  className,
+  ...props
+}: { variant?: keyof typeof variants; href: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const external = props.href.startsWith("http");
   return (
-    <button
-      type="button"
-      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
-      className={base(variant, className)}
-    >
-      {children}
-    </button>
+    <a
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      {...props}
+      className={cn(
+        "inline-flex min-h-12 items-center justify-center rounded-md px-6 text-base font-bold transition-colors",
+        variants[variant],
+        className,
+      )}
+    />
   );
 }
