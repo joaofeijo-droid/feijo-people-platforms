@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import photo from "@/assets/joao-feijo.jpg.asset.json";
 import { ActionLink } from "@/components/feijo/ActionLink";
+import { StudioLogo } from "@/components/feijo/StudioLogo";
 import { PunchCard } from "@/components/feijo/PunchCard";
 import { Hero } from "@/components/feijo/Hero";
 import { SiteHeader } from "@/components/feijo/SiteHeader";
@@ -172,9 +173,7 @@ function Index() {
           <section id="estudio" className="bg-lime py-20 text-ink md:py-32">
             <div className="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
               <div>
-                <span className="ribbon !bg-ink !text-lime text-3xl font-extrabold">
-                  {studio.name}
-                </span>
+                <StudioLogo label={studio.name} className="h-14 w-auto sm:h-16" />
                 <h2 className="h-section mt-6">{studio.title}</h2>
                 <p className="mt-6 max-w-[46ch] text-lg font-medium leading-relaxed">
                   {studio.text}

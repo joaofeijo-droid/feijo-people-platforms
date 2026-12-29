@@ -11,15 +11,13 @@ const holes = [
 ];
 const card = "M20 0H104V84H0V20Z";
 
+export const markPath = card + holes.map(([x, y]) => `M${x} ${y}h13v19h-13Z`).join("");
+
 /** Símbolo da Hollerix. A cor vem do texto; os furos deixam o fundo aparecer. */
 export function BrandMark({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 104 84" aria-hidden className={className}>
-      <path
-        fill="currentColor"
-        fillRule="evenodd"
-        d={card + holes.map(([x, y]) => `M${x} ${y}h13v19h-13Z`).join("")}
-      />
+      <path fill="currentColor" fillRule="evenodd" d={markPath} />
     </svg>
   );
 }

@@ -34,3 +34,4 @@ use the editor.
 - Visual identity follows the Hollerix studio brand (cobalt, lime, pink, off-white, graphite; Manrope), as tokens in src/styles.css. Lime and pink only carry graphite text. Why: one brand across portfolio and studio, with readable contrast.
 - Publish only confirmed facts; demo data must be labelled fictional. Why: credibility is the point of this site.
 - Contact form inserts into contact_messages from the browser (anon insert-only RLS, no reads). Why: no sign-in in this site.
+- Hollerix brand files (logo, manual, social, copy) live in marca/hollerix; follow manual-da-marca.pdf for new pieces, and make every punch pattern spell a real word in Hollerith code. Why: the pattern is the brand idea, not decoration.
