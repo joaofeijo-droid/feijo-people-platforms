@@ -241,7 +241,7 @@ export const moreProjects = {
       text: "Análise de currículo e LinkedIn pela perspectiva de quem recruta. Cada recomendação mostra o problema, por que importa e como corrigir.",
     },
     {
-      name: "Biblioteca de projetos",
+      name: "Biblioteca JOTAfaz",
       text: "Propostas, contratos e materiais de marca em modelos editáveis, para um projeto começar com tudo combinado por escrito.",
     },
   ],
@@ -365,13 +365,9 @@ export const credentials = {
 };
 
 export const studio = {
-  name: "Hollerix",
+  name: "JOTAfaz",
   title: "Sua operação merece um sistema próprio",
-  text: "Hollerix é o meu estúdio de produtos digitais. Direto, colaborativo e mão na massa.",
-  story:
-    "O nome homenageia Herman Hollerith. A máquina de cartões perfurados dele processou o censo americano de 1890, e do sobrenome dele veio a palavra holerite.",
-  cardAlt: "Cartão perfurado com o nome Hollerix",
-  cardCaption: "Hollerix escrito no código dos cartões de Hollerith.",
+  text: "JOTAfaz é o meu estúdio de produtos digitais. Direto, colaborativo e mão na massa.",
   cta: "Contar meu problema",
   services: [
     {

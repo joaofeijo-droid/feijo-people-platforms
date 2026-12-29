@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SheetToSystem } from "@/components/feijo/SheetToSystem";
-import { punches } from "@/components/feijo/PunchCard";
 import { demoFor } from "@/components/portfolio/ProjectDemos";
 import { demos, projects } from "@/components/portfolio/data";
 
@@ -49,18 +48,5 @@ describe("demonstrações do portfólio", () => {
     render(<demoFor.gempp.Demo />);
     fireEvent.change(screen.getByRole("slider"), { target: { value: String(age) } });
     expect(screen.getByText(`Ramo ${name}`)).toBeInTheDocument();
-  });
-
-  it("HOLLERIX usa os furos corretos do código Hollerith", () => {
-    expect([..."HOLLERIX"].map(punches)).toEqual([
-      [12, 8],
-      [11, 6],
-      [11, 3],
-      [11, 3],
-      [12, 5],
-      [11, 9],
-      [12, 9],
-      [0, 7],
-    ]);
   });
 });
