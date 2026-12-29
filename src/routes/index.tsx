@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import photo from "@/assets/joao-feijo.jpg.asset.json";
 import { ActionLink } from "@/components/feijo/ActionLink";
-import { BrandMark } from "@/components/feijo/BrandMark";
+import { PunchCard } from "@/components/feijo/PunchCard";
 import { Hero } from "@/components/feijo/Hero";
 import { SiteHeader } from "@/components/feijo/SiteHeader";
 import { ContactForm } from "@/components/portfolio/ContactForm";
@@ -172,23 +172,29 @@ function Index() {
           <section id="estudio" className="bg-lime py-20 text-ink md:py-32">
             <div className="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
               <div>
-                <BrandMark className="h-28 w-auto rounded-lg bg-ink p-4" />
-                <h2 className="h-section mt-8">{studio.title}</h2>
+                <span className="ribbon !bg-ink !text-lime text-3xl font-extrabold">
+                  {studio.name}
+                </span>
+                <h2 className="h-section mt-6">{studio.title}</h2>
                 <p className="mt-6 max-w-[46ch] text-lg font-medium leading-relaxed">
                   {studio.text}
                 </p>
+                <p className="mt-4 max-w-[52ch] leading-relaxed">{studio.story}</p>
                 <ActionLink variant="ink" href="#contato" className="mt-8">
                   {studio.cta}
                 </ActionLink>
               </div>
-              <ul className="divide-y divide-ink/25 lg:self-end">
-                {studio.services.map((s) => (
-                  <li key={s.title} className="py-6">
-                    <h3 className="text-2xl font-extrabold tracking-tight">{s.title}</h3>
-                    <p className="mt-1.5 max-w-[52ch] leading-relaxed">{s.text}</p>
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <PunchCard />
+                <ul className="mt-8 divide-y divide-ink/25">
+                  {studio.services.map((s) => (
+                    <li key={s.title} className="py-6">
+                      <h3 className="text-2xl font-extrabold tracking-tight">{s.title}</h3>
+                      <p className="mt-1.5 max-w-[52ch] leading-relaxed">{s.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
 

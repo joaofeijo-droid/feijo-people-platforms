@@ -80,7 +80,7 @@
 }
 
 /*
- * Marca JOTAfaz · cobalto, lima, pink, off-white e grafite, em Manrope.
+ * Marca Hollerix · cobalto, lima, pink, off-white e grafite, em Manrope.
  * Valores do kit de marca. Lima só com texto grafite; pink só como fundo com texto grafite.
  */
 :root {
@@ -186,7 +186,7 @@
   transform: none;
 }
 
-/* Fita lima da assinatura JOTAfaz. */
+/* Fita lima da assinatura Hollerix. */
 .ribbon {
   display: inline-block;
   background: var(--lime);

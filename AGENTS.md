@@ -31,6 +31,6 @@ use the editor.
 
 ## Portfolio
 - Portfolio content lives in src/components/portfolio/data.ts; keep copy there, not inline in routes. Why: one place to edit facts.
-- Visual identity follows the JOTAfaz brand kit (cobalt, lime, pink, off-white, graphite; Manrope), as tokens in src/styles.css. Lime and pink only carry graphite text. Why: one brand across portfolio and studio, with readable contrast.
+- Visual identity follows the Hollerix studio brand (cobalt, lime, pink, off-white, graphite; Manrope), as tokens in src/styles.css. Lime and pink only carry graphite text. Why: one brand across portfolio and studio, with readable contrast.
 - Publish only confirmed facts; demo data must be labelled fictional. Why: credibility is the point of this site.
 - Contact form inserts into contact_messages from the browser (anon insert-only RLS, no reads). Why: no sign-in in this site.

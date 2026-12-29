@@ -7,7 +7,7 @@ import { BrandMark } from "./BrandMark";
 function Logo() {
   return (
     <span className="flex items-center gap-3 text-lg font-extrabold tracking-tight">
-      <BrandMark className="h-10 w-12" />
+      <BrandMark className="h-9 w-auto -rotate-6 text-lime" />
       {person.name}
     </span>
   );
