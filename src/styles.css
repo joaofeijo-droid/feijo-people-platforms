@@ -30,16 +30,13 @@
  */
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  /* "serif" é o nome que o código existente usa para títulos: agora aponta para Space Grotesk. */
-  --font-serif: var(--font-display);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-lime: var(--lime);
+  --color-pink: var(--pink);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
-  --color-surface: var(--surface);
-  --color-text: var(--text);
-  --color-primary-soft: var(--primary-soft);
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -83,181 +80,191 @@
 }
 
 /*
- * FEIJÓ® · tokens globais.
- * Brief: primary #245BFF · background #080B14 · surface #101827 · text #F4F6FA · muted #A6B2C8 · border #26334D
- * Os nomes shadcn (--primary, --background, --card...) apontam para estes valores, então
- * todo o código existente herda a identidade sem reescrita.
- * Cores em hex por exigência da brief (Tailwind v4 aceita qualquer formato).
+ * Marca JOTAfaz · cobalto, lima, pink, off-white e grafite, em Manrope.
+ * Valores do kit de marca. Lima só com texto grafite; pink só como fundo com texto grafite.
  */
 :root {
-  --radius: 0rem; /* bordas retas */
+  --cobalt: #0033ff;
+  --lime: #dfff00;
+  --pink: #ff4fb3;
+  --paper: #f7f5ee;
+  --ink: #0b0b0f;
 
-  --primary: #245bff;
-  --primary-soft: #8fabff; /* cobalto claro: só para texto pequeno (o #245BFF puro tem 3.8:1 sobre o fundo) */
-  --background: #080b14;
-  --surface: #101827;
-  --text: #f4f6fa;
-  --muted-text: #a6b2c8;
-  --border: #26334d;
-
-  --foreground: var(--text);
-  --card: var(--surface);
-  --card-foreground: var(--text);
-  --popover: var(--surface);
-  --popover-foreground: var(--text);
+  --radius: 0.5rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--cobalt);
   --primary-foreground: #ffffff;
-  --secondary: var(--surface);
-  --secondary-foreground: var(--text);
-  --muted: var(--surface);
-  --muted-foreground: var(--muted-text);
-  --accent: #162238;
-  --accent-foreground: var(--text);
-  --destructive: #ff6b5e;
-  --destructive-foreground: #080b14;
-  --input: var(--border);
-  --ring: #8fabff;
-  --chart-1: #245bff;
-  --chart-2: #8fabff;
-  --chart-3: #a6b2c8;
-  --chart-4: #5b7bd6;
-  --chart-5: #ff6b5e;
-  --sidebar: var(--surface);
-  --sidebar-foreground: var(--text);
-  --sidebar-primary: var(--primary);
+  --secondary: #eceae3;
+  --secondary-foreground: var(--ink);
+  --muted: #eceae3;
+  --muted-foreground: #56565e;
+  --accent: #e3e8ff;
+  --accent-foreground: var(--ink);
+  --destructive: #bc223b;
+  --destructive-foreground: #ffffff;
+  --border: #d5d3cc;
+  --input: #8b8a86;
+  --ring: var(--cobalt);
+  --chart-1: var(--cobalt);
+  --chart-2: var(--pink);
+  --chart-3: #8b8a86;
+  --chart-4: #7a93ff;
+  --chart-5: #bc223b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--cobalt);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #162238;
-  --sidebar-accent-foreground: var(--text);
+  --sidebar-accent: #e3e8ff;
+  --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-  --signal: var(--primary-soft);
+  --sidebar-ring: var(--cobalt);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
-
-  html { scroll-behavior: smooth; color-scheme: dark; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
-}
-
-@utility bento-card {
-  position: relative;
-  border: 1px solid var(--border);
-  background: var(--card);
-  border-radius: var(--radius-lg);
-}
-@utility stage-line { background: linear-gradient(90deg, var(--primary) var(--p,0%), var(--border) var(--p,0%)); height: 2px; }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@utility animate-rise { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
-
-/* ───────── Foco, acessibilidade ───────── */
-:focus-visible { outline: 2px solid var(--primary-soft); outline-offset: 3px; }
-.skip-link { position: fixed; left: 1rem; top: 1rem; z-index: 100; padding: .75rem 1rem; background: var(--text); color: var(--background); font: 600 .875rem var(--font-display); transform: translateY(-200%); }
-.skip-link:focus { transform: none; }
-
-/* ───────── FEIJÓ® · primitivos reutilizáveis ───────── */
-
-/* Botão: preenchimento sobe do rodapé no hover; sem ícone, sem raio. */
-.fx-btn {
-  --fx-fill: var(--text); --fx-hover: var(--background);
-  position: relative; isolation: isolate; overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 3.25rem; padding: 0 1.75rem;
-  border: 1px solid var(--primary);
-  font: 600 .8125rem/1 var(--font-display); letter-spacing: .09em; text-transform: uppercase;
-  text-decoration: none; cursor: pointer;
-  transition: color 180ms var(--ease-out-strong), border-color 180ms var(--ease-out-strong), transform 140ms var(--ease-out-strong);
-}
-.fx-btn::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: var(--fx-fill); transform: translateY(101%);
-  transition: transform 240ms var(--ease-out-strong);
-}
-.fx-btn:active { transform: scale(.97); }
-.fx-btn--solid { background: var(--primary); color: #fff; }
-.fx-btn--ghost { --fx-fill: var(--primary); --fx-hover: #fff; border-color: var(--border); color: var(--text); }
-@media (hover: hover) and (pointer: fine) {
-  .fx-btn:hover::before { transform: none; }
-  .fx-btn:hover { color: var(--fx-hover); }
-  .fx-btn--ghost:hover { border-color: var(--primary); }
-}
-
-/* Link de navegação: sublinhado nasce da esquerda; permanece no item ativo. */
-.fx-link { position: relative; padding-block: .5rem; color: var(--muted-text); transition: color 160ms var(--ease-out-strong); }
-.fx-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: .15rem; height: 1px; background: var(--primary-soft); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out-strong); }
-.fx-link[aria-current="true"] { color: var(--text); }
-.fx-link[aria-current="true"]::after { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine) {
-  .fx-link:hover { color: var(--text); }
-  .fx-link:hover::after { transform: scaleX(1); }
-}
-
-/* ───────── Hero ───────── */
-
-/* Grid editorial: 12 colunas finas, só como referência técnica. */
-.hero-grid {
-  background-image: linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
-  background-size: calc((100% - 2px) / 12) 100%;
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-}
-
-/* Título: o tamanho nasce da LARGURA da linha mais longa, medida com a fonte real:
-   "TECNOLOGIA." = 5.4em (layout em 4 linhas, < lg) e "PRODUTOS DIGITAIS." = 8.1em (3 linhas, ≥ lg).
-   Em desktop também é limitado pela ALTURA, para a dobra nunca estourar. */
-.hero-title {
-  --fs: calc((100vw - 3rem) / 5.8);
-  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
-  font-size: min(var(--fs), 15rem); line-height: .86; letter-spacing: -.055em;
-  font-kerning: normal;
-}
-@media (min-width: 768px) { .hero-title { --fs: calc((100vw - 3rem) / 7); } }
-@media (min-width: 1024px) {
-  .hero-title {
-    --fs: calc((100vw - 5rem) / 8.6);
-    font-size: min(var(--fs), calc((100svh - 24rem) / 2.7), 15rem);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
-.hero-line { display: block; overflow-x: visible; overflow-y: clip; padding-block: .035em; margin-block: -.035em; }
-.hero-line-in { display: block; animation: line-up 820ms var(--ease-out-strong) backwards; animation-delay: var(--d, 0ms); }
-.hero-line-par { display: block; will-change: transform; transform: translate3d(calc(var(--p, 0) * var(--k, 0) * 4vw), 0, 0); }
-.hero-br { display: block; }
-@media (min-width: 1024px) { .hero-br { display: inline; } .hero-br + .hero-br::before { content: " "; } }
 
-@keyframes line-up { from { transform: translateY(104%); } }
-@keyframes h-in { from { opacity: 0; transform: translateY(10px); } }
-@keyframes h-fade { from { opacity: 0; } }
-@keyframes h-stage { from { opacity: 0; transform: scale(.965); } }
-.h-in { animation: h-in 640ms var(--ease-out-strong) backwards; animation-delay: var(--d, 0ms); }
-.h-stage { animation: h-stage 1200ms var(--ease-out-strong) backwards; animation-delay: var(--d, 0ms); }
-.h-parallax { transform: translate3d(0, calc(var(--p, 0) * -9vh), 0); will-change: transform; }
-
-/* Menu mobile (Radix Dialog): abre com máscara, fecha mais rápido que abre. */
-@keyframes menu-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes menu-close { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
-.menu-sheet[data-state="open"] { animation: menu-open 380ms var(--ease-in-out-strong); }
-.menu-sheet[data-state="closed"] { animation: menu-close 220ms var(--ease-out-strong) forwards; }
-
-/* Movimento reduzido: sem deslocamento nem parallax, mas mantém fades curtos que ajudam a leitura. */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .animate-marquee, .animate-rise { animation: none !important; }
-  .hero-line-in { animation: h-fade 300ms ease backwards; animation-delay: var(--d, 0ms); }
-  .h-in, .h-stage { animation: h-fade 300ms ease backwards; animation-delay: var(--d, 0ms); }
-  .hero-line-par, .h-parallax { transform: none !important; }
-  .menu-sheet[data-state="open"] { animation: h-fade 200ms ease; }
-  .menu-sheet[data-state="closed"] { animation: none; }
-  .fx-btn::before { transition: none; }
+:focus-visible {
+  outline: 3px solid var(--focus, var(--cobalt));
+  outline-offset: 3px;
+}
+/* Sobre fundos cobalto ou grafite, o foco passa a ser lima. */
+.on-dark {
+  --focus: var(--lime);
 }
 
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+@utility h-section {
+  font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Fita lima da assinatura JOTAfaz. */
+.ribbon {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0.14em 0.34em;
+  clip-path: polygon(3% 5%, 100% 0, 97% 95%, 0 100%);
+}
+
+/* Planilha → sistema: --cut é a posição da divisória. A abertura anima uma vez; ao arrastar, o valor passa a ser do visitante. */
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 43%;
+}
+@keyframes cut-in {
+  from {
+    --cut: 97%;
+  }
+}
+/* A posição inicial cai no fim de uma coluna, para não cortar palavras. */
+.compare {
+  --cut: 42.9%;
+  animation: cut-in 1500ms cubic-bezier(0.77, 0, 0.175, 1) 500ms backwards;
+}
+@media (min-width: 640px) {
+  .compare {
+    --cut: 57.8%;
+  }
+}
+.compare[data-touched="true"] {
+  animation: none;
+}
+.compare-system {
+  clip-path: inset(0 0 0 var(--cut));
+}
+.compare-handle {
+  left: var(--cut);
+}
+.compare input {
+  touch-action: pan-y;
+}
+.compare:has(input:focus-visible) {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+}
+
+.print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .compare {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@page {
+  margin: 16mm;
+}
 @media print {
-  header, .no-print, footer, #contato, #estudio, #metodo { display: none !important; }
-  body { background: #fff; color: #000; font-size: 11pt; }
-  .bento-card { border: 0; break-inside: avoid; }
-  section { margin: 0 0 14pt !important; }
+  .screen-only {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
 }

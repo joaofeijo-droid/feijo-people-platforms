@@ -82,15 +82,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#080B14" },
-      { title: "FEIJÓ® — João Feijó · RH, Produto & Tecnologia" },
-      { name: "description", content: "Portfólio de João Feijó: RH, processos e plataformas sob medida com IA." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "FEIJÓ® — João Feijó · RH, Produto & Tecnologia" },
-      { property: "og:description", content: "Portfólio de João Feijó: RH, processos e plataformas sob medida com IA." },
+      { name: "theme-color", content: "#0033FF" },
+      { title: "João Feijó | Da planilha ao sistema" },
+      {
+        name: "description",
+        content: "Profissional de RH que constrói plataformas de gestão com IA.",
+      },
+      { name: "author", content: "João Feijó" },
+      { property: "og:title", content: "João Feijó | Da planilha ao sistema" },
+      {
+        property: "og:description",
+        content: "Profissional de RH que constrói plataformas de gestão com IA.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -99,8 +104,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap",
+      },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -130,7 +138,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <Toaster theme="dark" />
+      <Toaster theme="light" />
     </QueryClientProvider>
   );
 }

@@ -1,18 +1,38 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { PlatformShowcase } from "@/components/portfolio/PlatformShowcase";
+import photo from "@/assets/joao-feijo.jpg.asset.json";
+import { ActionLink } from "@/components/feijo/ActionLink";
+import { BrandMark } from "@/components/feijo/BrandMark";
 import { Hero } from "@/components/feijo/Hero";
 import { SiteHeader } from "@/components/feijo/SiteHeader";
-import { ArrowUpRight, Calendar, Linkedin, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { ContactForm } from "@/components/portfolio/ContactForm";
-import { certifications, contact, education, method, services, timeline, waLink } from "@/components/portfolio/data";
+import { PrintResume } from "@/components/portfolio/PrintResume";
+import { Projects } from "@/components/portfolio/Projects";
+import {
+  about,
+  certifications,
+  contact,
+  contactSection,
+  credentials,
+  education,
+  footer,
+  method,
+  methodTitle,
+  person,
+  seo,
+  studio,
+  timeline,
+  trajectoryTitle,
+  waLink,
+} from "@/components/portfolio/data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FEIJÓ® — João Feijó · RH, Produto & Tecnologia" },
-      { name: "description", content: "RH, processos e governança unidos à construção de plataformas sob medida com IA. Porto Alegre, RS." },
-      { property: "og:title", content: "FEIJÓ® — João Feijó · RH, Produto & Tecnologia" },
-      { property: "og:description", content: "Plataformas internas, automações com IA e visão de negócio de quem viveu a operação." },
+      { title: seo.title },
+      { name: "description", content: seo.description },
+      { property: "og:title", content: seo.title },
+      { property: "og:description", content: seo.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,157 +40,204 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function SectionHead({ n, kicker, title }: { n?: string; kicker?: string; title: string }) {
+/** Foto pequena, no tamanho em que o arquivo atual ainda fica nítido. Some se não carregar. */
+function Portrait() {
+  const [ok, setOk] = useState(true);
+  if (!ok) return null;
   return (
-    <div className="mb-10 grid gap-5 border-t border-foreground pt-5 sm:grid-cols-[5rem_1fr] sm:gap-8 md:mb-14 md:pt-6">
-      <div className="flex items-start gap-3 sm:flex-col sm:gap-2">
-        <span className="font-mono text-xs tracking-[.18em] text-primary-soft">{n ?? "—"}</span>
-        <span className="h-px w-8 bg-primary sm:w-10" />
-      </div>
-      <div>
-        {kicker && <p className="mb-4 font-mono text-[10px] font-medium uppercase tracking-[.2em] text-primary-soft">{kicker}</p>}
-        <h2 className="max-w-4xl font-serif text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">{title}</h2>
-      </div>
-    </div>
+    <img
+      src={photo.url}
+      alt={person.name}
+      width={144}
+      height={144}
+      onError={() => setOk(false)}
+      ref={(el) => {
+        if (el?.complete && el.naturalWidth === 0) setOk(false);
+      }}
+      className="mb-8 size-36 -rotate-3 rounded-lg object-cover"
+    />
   );
 }
 
 function Index() {
   return (
-    <div className="relative overflow-x-clip">
-      <a href="#topo" className="skip-link">Pular para o conteúdo</a>
-      <SiteHeader />
+    <>
+      <PrintResume />
+      <div className="screen-only overflow-x-clip">
+        <a href="#topo" className="skip-link">
+          Pular para o conteúdo
+        </a>
+        <SiteHeader />
 
-      <main id="topo">
-        <Hero />
-        <div className="overflow-hidden bg-primary py-3 text-white" aria-hidden><div className="animate-marquee flex w-max gap-10 whitespace-nowrap font-serif text-2xl font-extrabold">{[0, 1].map((k) => <div key={k} className="flex gap-10">{["Recrutamento", "ATS com IA", "SLA", "Dashboards", "Governança", "Automação", "People Analytics", "Permissões"].map((w) => <span key={w}>{w}</span>)}</div>)}</div></div>
+        <main id="topo">
+          <Hero />
+          <Projects />
 
-        <div className="mx-auto max-w-7xl space-y-32 pt-24 px-5 pb-32">
-          {/* 01 */}
-          <section id="sobre" className="scroll-mt-20">
-            <SectionHead n="01" kicker="Sobre mim & visão híbrida" title="Pessoas, processos e código no mesmo raciocínio." />
-            <div className="grid gap-4 md:grid-cols-3">
-              <div className="bento-card p-8 md:col-span-2">
-                <p className="text-xl leading-relaxed text-muted-foreground">
-                  Minha carreira começou na operação: atendimento, administração, finanças e, há mais de três anos, Recursos Humanos em âmbito nacional. Conduzi <span className="text-foreground">+200 processos seletivos</span>, estruturei playbooks, KPIs e dashboards.
-                </p>
-                <p className="mt-6 text-xl leading-relaxed text-muted-foreground">
-                  Foi aí que percebi: os problemas que eu resolvia com planilhas e processos podiam virar <span className="text-foreground">sistemas completos</span>. Hoje desenho e construo essas plataformas com IA, do diagnóstico à governança.
+          <section id="sobre" className="on-dark bg-ink py-20 text-white md:py-32">
+            <div className="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+              <div>
+                <Portrait />
+                <h2 className="h-section">{about.title}</h2>
+                {about.paragraphs.map((p) => (
+                  <p key={p} className="mt-6 max-w-[58ch] text-lg leading-relaxed text-white/85">
+                    {p}
+                  </p>
+                ))}
+                <p className="mt-8 max-w-[34ch] text-xl font-bold leading-snug text-lime">
+                  {about.recognition}
                 </p>
               </div>
-              <div className="grid gap-4">
-                {[["Gestão humana", "R&S, hunting, entrevistas por competência, People Analytics."], ["Processos & governança", "Fluxos, SLA, auditoria, permissões e melhoria contínua."], ["Engenharia com IA", "Plataformas full-stack, bancos de dados e automações."]].map(([t, d]) => (
-                  <div key={t} className="bento-card p-6"><p className="font-medium">{t}</p><p className="mt-1 text-sm text-muted-foreground">{d}</p></div>
-                ))}
+              <div>
+                <h3 className="text-2xl font-extrabold tracking-tight">{about.principlesTitle}</h3>
+                <ul className="mt-4 divide-y divide-white/20">
+                  {about.principles.map((p) => (
+                    <li key={p.title} className="py-6">
+                      <h4 className="text-lg font-bold">{p.title}</h4>
+                      <p className="mt-1.5 leading-relaxed text-white/80">{p.text}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>
 
-          {/* 02 */}
-          <section id="plataformas" className="scroll-mt-20">
-            <SectionHead n="02" kicker="Plataformas & sistemas em produção" title="Quatro sistemas em produção. Veja cada um funcionando." />
-            <PlatformShowcase />
-          </section>
-
-          {/* 03 */}
-          <section id="metodo" className="scroll-mt-20">
-            <SectionHead n="03" kicker="Como eu construo" title="Um método que começa na dor e termina na adoção." />
-            <ol className="grid gap-4 md:grid-cols-4">
-              {method.map((m) => (
-                <li key={m.n} className="bento-card flex flex-col p-6">
-                  <span className="font-serif text-5xl font-extrabold text-primary">{m.n}</span>
-                  <h3 className="mt-6 text-lg font-semibold">{m.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{m.text}</p>
-                  <p className="mt-6 border-t border-border pt-4 text-xs font-semibold text-muted-foreground">Entrega: <span className="text-foreground">{m.out}</span></p>
+          <section id="metodo" className="wrap py-20 md:py-32">
+            <h2 className="h-section max-w-[14ch]">{methodTitle}</h2>
+            <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+              {method.map((m, i) => (
+                <li key={m.title} className="border-t-4 border-primary pt-5 lg:pr-8">
+                  <h3 className="text-2xl font-extrabold tracking-tight">
+                    {i + 1}. {m.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{m.text}</p>
+                  <p className="mt-4 font-semibold">
+                    Você recebe: {m.out.charAt(0).toLowerCase() + m.out.slice(1)}
+                  </p>
                 </li>
               ))}
             </ol>
           </section>
 
-          {/* 04 */}
-          <section id="trajetoria" className="scroll-mt-20">
-            <SectionHead n="04" kicker="Trajetória & credenciais" title="Dez anos de operação antes da primeira linha de código." />
-            <div className="grid gap-12 md:grid-cols-[1.5fr_1fr]">
-              <ol className="relative border-l border-border">
-                {timeline.map((t) => (
-                  <li key={t.org + t.period} className="group relative pb-10 pl-8 last:pb-0">
-                    <span className="absolute -left-[5px] top-1.5 size-2.5 rounded-full border border-primary bg-background transition-colors group-hover:bg-primary" />
-                    <p className="font-mono text-xs text-primary">{t.period}</p>
-                    <h3 className="mt-1 text-xl font-semibold">{t.org}</h3>
-                    <p className="text-sm text-muted-foreground">{t.role}</p>
-                    <p className="mt-3 max-w-xl text-muted-foreground">{t.text}</p>
+          <section id="trajetoria" className="border-t py-20 md:py-32">
+            <div className="wrap">
+              <h2 className="h-section max-w-[18ch]">{trajectoryTitle}</h2>
+              <div className="mt-14 grid gap-16 lg:grid-cols-[1.7fr_1fr] lg:gap-20">
+                <ol className="divide-y">
+                  {timeline.map((t) => (
+                    <li
+                      key={t.org}
+                      className="grid gap-1 py-7 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                    >
+                      <p className="font-semibold tabular-nums text-primary">{t.period}</p>
+                      <div>
+                        <h3 className="text-xl font-extrabold tracking-tight">{t.org}</h3>
+                        <p className="font-semibold">{t.role}</p>
+                        <p className="mt-2 leading-relaxed text-muted-foreground">{t.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <div>
+                  <h3 className="text-2xl font-extrabold tracking-tight">
+                    {credentials.education}
+                  </h3>
+                  <ul className="mt-5 grid gap-5">
+                    {education.map((e) => (
+                      <li key={e.title}>
+                        <p className="font-bold leading-snug">{e.title}</p>
+                        <p className="mt-0.5 text-muted-foreground">{e.org}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <h3 className="mt-12 text-2xl font-extrabold tracking-tight">
+                    {credentials.certifications}
+                  </h3>
+                  <ul className="mt-5 grid gap-2">
+                    {certifications.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="mt-10 min-h-12 rounded-md bg-ink px-6 font-bold text-white transition-colors hover:bg-primary"
+                  >
+                    {credentials.print}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="estudio" className="bg-lime py-20 text-ink md:py-32">
+            <div className="wrap grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+              <div>
+                <BrandMark className="h-28 w-auto rounded-lg bg-ink p-4" />
+                <h2 className="h-section mt-8">{studio.title}</h2>
+                <p className="mt-6 max-w-[46ch] text-lg font-medium leading-relaxed">
+                  {studio.text}
+                </p>
+                <ActionLink variant="ink" href="#contato" className="mt-8">
+                  {studio.cta}
+                </ActionLink>
+              </div>
+              <ul className="divide-y divide-ink/25 lg:self-end">
+                {studio.services.map((s) => (
+                  <li key={s.title} className="py-6">
+                    <h3 className="text-2xl font-extrabold tracking-tight">{s.title}</h3>
+                    <p className="mt-1.5 max-w-[52ch] leading-relaxed">{s.text}</p>
                   </li>
                 ))}
-              </ol>
-              <div className="space-y-4">
-                <div className="bento-card p-6">
-                  <p className="text-sm font-semibold text-muted-foreground">Formação</p>
-                  <ul className="mt-4 space-y-4">{education.map((e) => <li key={e.title}><p className="font-medium">{e.title}</p><p className="text-sm text-muted-foreground">{e.org}</p></li>)}</ul>
-                </div>
-                <div className="bento-card p-6">
-                  <p className="text-sm font-semibold text-muted-foreground">Certificações</p>
-                  <div className="mt-4 flex flex-wrap gap-2">{certifications.map((c) => <span key={c} className="rounded-full border border-white/30 px-3 py-1 text-xs text-white/80">{c}</span>)}</div>
-                </div>
-                <div className="bento-card border-primary/30 p-6">
-                  <Sparkles className="size-5 text-primary" />
-                  <p className="mt-3 font-medium">Top 10% global de usuários Lovable</p>
-                  <p className="text-sm text-muted-foreground">Reconhecimento pela construção de plataformas completas com IA.</p>
-                </div>
-              </div>
+              </ul>
             </div>
           </section>
 
-          {/* 05 */}
-          <section id="estudio" className="scroll-mt-20">
-            <SectionHead n="05" kicker="O estúdio de desenvolvimento" title="Software sob medida para a operação da sua empresa." />
-            <div className="grid gap-4 md:grid-cols-4">
-              <div className="bento-card flex flex-col justify-between p-8 md:col-span-2 md:row-span-2">
-                <div>
-                  <p className="text-sm font-semibold text-primary">Estúdio · nome provisório</p>
-                  <p className="mt-6 font-serif text-4xl leading-tight">Do processo manual à plataforma em produção, com quem já esteve do outro lado da mesa.</p>
-                </div>
-                <a href="#contato" className="mt-10 inline-flex items-center gap-2 self-start rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground">Iniciar um projeto <ArrowUpRight className="size-4" /></a>
+          <section id="contato" className="on-dark bg-primary py-20 text-white md:py-32">
+            <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+              <div>
+                <h2 className="h-section">{contactSection.title}</h2>
+                <p className="mt-6 max-w-[44ch] text-lg leading-relaxed">{contactSection.text}</p>
+                <ActionLink
+                  variant="lime"
+                  href={waLink(contactSection.meeting.message)}
+                  className="mt-8"
+                >
+                  {contactSection.meeting.label}
+                </ActionLink>
+                <ul className="mt-10 grid gap-1 text-lg font-semibold">
+                  {[
+                    [contact.whatsappLabel, waLink(contactSection.meeting.message)],
+                    [contact.email, `mailto:${contact.email}`],
+                    [`LinkedIn: ${contact.linkedinLabel}`, contact.linkedin],
+                  ].map(([label, href]) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        className="inline-flex min-h-11 items-center break-all underline decoration-2 underline-offset-4 hover:text-lime"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              {services.map((s) => (
-                <div key={s.title} className="bento-card p-6"><h3 className="font-semibold">{s.title}</h3><p className="mt-2 text-sm text-muted-foreground">{s.text}</p></div>
-              ))}
-            </div>
-          </section>
-
-          {/* 06 */}
-          <section id="contato" className="scroll-mt-20">
-            <SectionHead n="06" kicker="Contato & agendamento" title="Qual processo da sua empresa merece virar sistema?" />
-            <div className="grid gap-4 md:grid-cols-[1.5fr_1fr]">
-              <ContactForm />
-              <div className="grid gap-4">
-                <a href={waLink("Olá João, gostaria de agendar uma reunião de 30 minutos.")} target="_blank" rel="noreferrer" className="bento-card group p-6">
-                  <Calendar className="size-5 text-primary" />
-                  <p className="mt-4 text-lg font-semibold">Agendar reunião de 30 min</p>
-                  <p className="text-sm text-muted-foreground">Combine o melhor horário direto comigo.</p>
-                </a>
-                {[
-                  { icon: Linkedin, label: "LinkedIn", value: "in/joaofeijoo", href: contact.linkedin },
-                  { icon: Mail, label: "E-mail", value: contact.email, href: `mailto:${contact.email}` },
-                  { icon: MessageCircle, label: "WhatsApp", value: contact.whatsappLabel, href: waLink("Olá João!") },
-                ].map(({ icon: Icon, label, value, href }) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" className="bento-card grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 p-5">
-                    <Icon className="size-5 text-muted-foreground" />
-                    <div className="min-w-0"><p className="text-xs text-muted-foreground">{label}</p><p className="truncate">{value}</p></div>
-                    <ArrowUpRight className="size-4 text-muted-foreground" />
-                  </a>
-                ))}
+              <div style={{ "--focus": "var(--cobalt)" } as React.CSSProperties}>
+                <ContactForm />
               </div>
             </div>
           </section>
-        </div>
-      </main>
+        </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-5 py-8 font-mono text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} João Feijó · Porto Alegre, RS</p>
-          <p>Construído com IA e Lovable</p>
-        </div>
-      </footer>
-    </div>
+        <footer className="on-dark bg-ink text-white">
+          <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8">
+            <span className="ribbon text-xl font-extrabold">{studio.name}</span>
+            <p>
+              {person.name}, {person.place}
+            </p>
+            <p className="text-white/80">{footer.built}</p>
+          </div>
+        </footer>
+      </div>
+    </>
   );
 }
